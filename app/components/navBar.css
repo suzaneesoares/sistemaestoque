@@ -1,0 +1,19 @@
+nav{
+    background-color: black;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding-inline: 20px;
+    padding-block: 30px;
+}
+
+.group-links{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+h2, a, button{
+    color: white;
+}

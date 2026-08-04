@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Produto {
+  id        Int       @id @default(autoincrement())
+  descricao String?   @db.VarChar(255)
+  nome      String    @db.VarChar(255)
+  preco     Float
+  url       String?   @db.VarChar(255)
+  estoques  Estoque[] // Relacionamento 1:N com o estoque
+
+  @@map("produtos")
+}
+
+model Estoque {
+  id_estoque  Int     @id @default(autoincrement())
+  localizacao String? @db.VarChar(255)
+  quantidade  Int
+  id_produto  Int
+  produto     Produto @relation(fields: [id_produto], references: [id])
+
+  @@map("estoque")
+}
+
+model Login {
+  id       Int    @id @default(autoincrement())
+  name     String @db.VarChar(255)
+  password String @db.VarChar(255)
+  username String @db.VarChar(255)
+
+  @@map("login")
+}
